@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello World! ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffd6e7 0%, #c8e6ff 50%, #d4f5e9 100%);
+      font-family: 'Nunito', sans-serif;
+      overflow: hidden;
+    }
+
+    /* Floating shapes */
+    .bubble {
+      position: fixed;
+      border-radius: 50%;
+      opacity: 0.35;
+      animation: float linear infinite;
+      pointer-events: none;
+    }
+    @keyframes float {
+      0%   { transform: translateY(110vh) scale(0.8); opacity: 0; }
+      10%  { opacity: 0.35; }
+      90%  { opacity: 0.35; }
+      100% { transform: translateY(-20vh) scale(1.1); opacity: 0; }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      border-radius: 36px;
+      padding: 48px 56px;
+      text-align: center;
+      box-shadow:
+        0 8px 32px rgba(200, 160, 220, 0.25),
+        0 2px 8px rgba(180, 200, 255, 0.2);
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 48px;
+      max-width: 780px;
+      width: 92%;
+      animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .card-text {
+      flex: 1;
+      text-align: center;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.5); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    .emoji {
+      font-size: 72px;
+      display: block;
+      margin-bottom: 16px;
+      animation: wave 2.4s ease-in-out infinite;
+      transform-origin: 70% 80%;
+    }
+
+    @keyframes wave {
+      0%, 60%, 100% { transform: rotate(0deg); }
+      10%, 30%      { transform: rotate(20deg); }
+      20%           { transform: rotate(-8deg); }
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #ff85b3, #a78bfa, #60c8f5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      margin-bottom: 12px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-6px); }
+    }
+
+    p.subtitle {
+      font-size: 1.1rem;
+      color: #a09abf;
+      margin-bottom: 28px;
+    }
+
+    .hearts {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      font-size: 1.4rem;
+    }
+
+    .hearts span {
+      display: inline-block;
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    .hearts span:nth-child(2) { animation-delay: 0.2s; }
+    .hearts span:nth-child(3) { animation-delay: 0.4s; }
+    .hearts span:nth-child(4) { animation-delay: 0.6s; }
+    .hearts span:nth-child(5) { animation-delay: 0.8s; }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.35); }
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 1.6rem;
+      animation: sparkle-spin 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .sparkle:nth-child(1) { top: -24px; left: -16px; animation-delay: 0s; }
+    .sparkle:nth-child(2) { top: -20px; right: -12px; animation-delay: 0.5s; }
+    .sparkle:nth-child(3) { bottom: -20px; left: -12px; animation-delay: 1s; }
+    .sparkle:nth-child(4) { bottom: -24px; right: -16px; animation-delay: 1.5s; }
+
+    @keyframes sparkle-spin {
+      0%, 100% { transform: rotate(0deg) scale(1); opacity: 1; }
+      50%       { transform: rotate(180deg) scale(1.4); opacity: 0.6; }
+    }
+
+    .card-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    /* ── Usagi (Rabbit) Character ── */
+    .usagi {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+      margin-top: 0;
+      animation: usagi-hop 1.8s ease-in-out infinite;
+      cursor: pointer;
+      user-select: none;
+    }
+    @keyframes usagi-hop {
+      0%, 100% { transform: translateY(0); }
+      40%       { transform: translateY(-10px); }
+      60%       { transform: translateY(-6px); }
+    }
+
+    /* Ears */
+    .usagi-ears {
+      display: flex;
+      gap: 18px;
+      margin-bottom: -8px;
+      position: relative;
+      z-index: 0;
+    }
+    .ear {
+      width: 22px;
+      height: 52px;
+      background: #fff;
+      border-radius: 50% 50% 40% 40%;
+      box-shadow: 0 2px 8px rgba(200,160,200,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .ear::after {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 36px;
+      background: #ffb3cc;
+      border-radius: 50%;
+    }
+
+    /* Head */
+    .usagi-head {
+      width: 90px;
+      height: 84px;
+      background: #fff;
+      border-radius: 50%;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 4px 16px rgba(200,160,220,0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Eyes */
+    .usagi-eyes {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 6px;
+    }
+    .eye {
+      width: 14px;
+      height: 14px;
+      background: #4a3f6b;
+      border-radius: 50%;
+      position: relative;
+      animation: blink 4s ease-in-out infinite;
+    }
+    .eye::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      width: 4px;
+      height: 4px;
+      background: #fff;
+      border-radius: 50%;
+    }
+    @keyframes blink {
+      0%, 92%, 96%, 100% { transform: scaleY(1); }
+      94% { transform: scaleY(0.1); }
+    }
+
+    /* Nose + mouth */
+    .usagi-face {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .nose {
+      width: 8px;
+      height: 6px;
+      background: #ffb3cc;
+      border-radius: 50%;
+    }
+    .mouth {
+      width: 20px;
+      height: 8px;
+      border: 0 solid transparent;
+      border-bottom: 2.5px solid #c49abf;
+      border-radius: 0 0 50% 50%;
+    }
+
+    /* Blush */
+    .blush {
+      position: absolute;
+      bottom: 18px;
+      width: 16px;
+      height: 9px;
+      background: #ffb3cc;
+      border-radius: 50%;
+      opacity: 0.55;
+    }
+    .blush.left  { left: 8px; }
+    .blush.right { right: 8px; }
+
+    /* Body */
+    .usagi-body {
+      width: 76px;
+      height: 60px;
+      background: #fff;
+      border-radius: 50% 50% 44% 44% / 60% 60% 40% 40%;
+      margin-top: -6px;
+      position: relative;
+      z-index: 0;
+      box-shadow: 0 4px 12px rgba(200,160,220,0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 2px 4px;
+    }
+
+    /* Arms */
+    .arm {
+      width: 18px;
+      height: 28px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(200,160,220,0.15);
+    }
+    .arm.left  { transform: rotate(20deg);  margin-bottom: 4px; }
+    .arm.right { transform: rotate(-20deg); margin-bottom: 4px; }
+
+    /* Ribbon on body */
+    .ribbon {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 18px;
+    }
+
+    /* Feet */
+    .usagi-feet {
+      display: flex;
+      gap: 10px;
+      margin-top: -4px;
+    }
+    .foot {
+      width: 28px;
+      height: 14px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(200,160,220,0.15);
+    }
+
+    .usagi-label {
+      font-size: 0.78rem;
+      color: #c9a8d8;
+      margin-top: 6px;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-wrap">
+    <span class="sparkle">✨</span>
+    <span class="sparkle">⭐</span>
+    <span class="sparkle">🌟</span>
+    <span class="sparkle">💫</span>
+    <div class="card">
+      <!-- Usagi character -->
+      <div class="usagi" title="토끼">
+        <div class="usagi-ears">
+          <div class="ear"></div>
+          <div class="ear"></div>
+        </div>
+        <div class="usagi-head">
+          <div class="usagi-eyes">
+            <div class="eye"></div>
+            <div class="eye"></div>
+          </div>
+          <div class="usagi-face">
+            <div class="nose"></div>
+            <div class="mouth"></div>
+          </div>
+          <div class="blush left"></div>
+          <div class="blush right"></div>
+        </div>
+        <div class="usagi-body">
+          <div class="arm left"></div>
+          <span class="ribbon">🎀</span>
+          <div class="arm right"></div>
+        </div>
+        <div class="usagi-feet">
+          <div class="foot"></div>
+          <div class="foot"></div>
+        </div>
+        <div class="usagi-label">토끼 ♡</div>
+      </div>
+
+      <!-- Text content -->
+      <div class="card-text">
+        <span class="emoji">👋</span>
+        <h1>Hello, World!</h1>
+        <p class="subtitle">귀엽고 반짝이는 세상에 오신 걸 환영해요 🎀</p>
+        <div class="hearts">
+          <span>🩷</span><span>💜</span><span>💙</span><span>💚</span><span>🩷</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Generate floating pastel bubbles
+    const colors = ['#ffb3d1','#c5b3ff','#b3d9ff','#b3f0da','#ffd6b3'];
+    for (let i = 0; i < 18; i++) {
+      const b = document.createElement('div');
+      b.className = 'bubble';
+      const size = 20 + Math.random() * 60;
+      b.style.cssText = `
+        width: ${size}px;
+        height: ${size}px;
+        background: ${colors[Math.floor(Math.random() * colors.length)]};
+        left: ${Math.random() * 100}vw;
+        animation-duration: ${6 + Math.random() * 10}s;
+        animation-delay: ${Math.random() * 8}s;
+      `;
+      document.body.appendChild(b);
+    }
+  </script>
+</body>
+</html>
